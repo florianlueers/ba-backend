@@ -1,0 +1,5 @@
+build/
+freddy/
+uploads/
+.git
+*.md

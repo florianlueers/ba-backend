@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./ba-backend
+    container_name: drogon-backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./ba-frontend
+    container_name: nextjs-frontend
+    env_file:
+      - ./ba-frontend/.env.local
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - CHOKIDAR_INTERVAL=100
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./ba-frontend:/app
+      - /app/node_modules
+      - /app/.next
